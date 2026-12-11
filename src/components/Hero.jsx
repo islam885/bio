@@ -1,11 +1,8 @@
 import { profile } from "../data.mjs";
 import { PixelText, TypeLine } from "./fx.jsx";
-import Wireframe from "./Wireframe.jsx";
 import { motion } from "framer-motion";
 
-// Фото положите в src/assets/ как avatar(.jpg|.png|.webp) и подключите ниже —
-// сейчас заглушка с wireframe-кубом.
-// import avatarUrl from "../assets/avatar.jpg";
+// Аватар лежит в public/avatar.jpg и отдаётся по пути /avatar.jpg.
 
 export default function Hero() {
   return (
@@ -30,11 +27,11 @@ export default function Hero() {
           transition={{ delay: 0.4, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="dot-grid relative flex aspect-square w-56 shrink-0 items-center justify-center rounded-2xl border border-line bg-panel sm:w-72"
         >
-          {/* <img src={avatarUrl} alt={profile.avatarAlt} className="h-full w-full rounded-2xl object-cover grayscale" /> */}
-          <Wireframe shape="cube" className="h-1/2 w-auto text-paper opacity-90" />
-          <span className="absolute bottom-2 right-3 text-[9px] text-mute">
-            IMG_PENDING
-          </span>
+          <img
+            src="/avatar.jpg"
+            alt={profile.avatarAlt}
+            className="h-full w-full rounded-2xl object-cover grayscale"
+          />
         </motion.div>
 
         <div>
