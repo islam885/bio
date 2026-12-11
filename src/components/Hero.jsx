@@ -8,8 +8,8 @@ import Hearts from "./Hearts.jsx";
 
 // Порядок появления: сначала собирается аватар, и только потом, следом за ним,
 // по символам проявляется текст.
-//   клик по аватару  → сердечки сверху (лимит HEART_LIMIT) + пересборка мозаики
-//   клик по надписи  → эмодзи-кисть машет пару секунд и прячется
+//   клик по аватару  → сердечко сверху (лимит HEART_LIMIT), сам аватар не дёргается
+//   клик по надписи  → 👋 появляется, машет пару секунд и прячется
 
 const MOSAIC_MS = 1750; // сколько живёт сборка портрета из символов
 const HAND_MS = 2100;   // сколько кисть видна
@@ -17,15 +17,14 @@ const HAND_MS = 2100;   // сколько кисть видна
 export default function Hero() {
   const hearts = React.useRef(null);
   const handTimer = React.useRef(0);
-  const [wave, setWave] = React.useState(0); // счётчик кликов — на нём же перезапускается анимация
-  const on = wave > 0;
+  const [on, setOn] = React.useState(false);
 
   React.useEffect(() => () => clearTimeout(handTimer.current), []);
 
   const hi = () => {
-    setWave((v) => v + 1);
+    setOn(true);
     clearTimeout(handTimer.current);
-    handTimer.current = setTimeout(() => setWave(0), HAND_MS);
+    handTimer.current = setTimeout(() => setOn(false), HAND_MS);
   };
 
   return (
@@ -41,7 +40,7 @@ export default function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="dot-grid relative aspect-square w-56 shrink-0 overflow-hidden rounded-2xl border border-line bg-panel outline-none transition-transform duration-200 focus-visible:ring-1 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.97] sm:w-72"
+          className="dot-grid relative aspect-square w-56 shrink-0 overflow-hidden rounded-2xl border border-line bg-panel outline-none focus-visible:ring-1 focus-visible:ring-paper focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:w-72"
         >
           <GlyphAvatar
             src={profile.avatar}
@@ -60,7 +59,7 @@ export default function Hero() {
               aria-label={`${profile.greeting} — нажать`}
               className="block w-full text-left outline-none transition-transform duration-150 active:scale-[0.99] focus-visible:ring-1 focus-visible:ring-paper"
             >
-              <Hand key={wave} on={on} />
+              <Hand on={on} />
               <PixelText
                 text={profile.greeting}
                 className="inline"

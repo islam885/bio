@@ -2,11 +2,12 @@ import React from "react";
 import { useReducedMotion } from "framer-motion";
 
 // Символьный портрет: картинка собирается символами по яркости, символы вспыхивают
-// вразнобой, затем холст плавно перетекает в фото. Клик — пересобрать заново.
+// вразнобой, затем холст плавно перетекает в фото. Один раз при загрузке — и всё:
+// клик по аватару больше ничего не пересобирает, он только отдаёт наружу tap.
 //
 // Защита от выкачки: canvas и img выключены из pointer-events, картинку нельзя
-// протащить мышкой и вызвать по ней контекстное меню. Это «не дать дураку», а не
-// настоящая защита: исходник всё равно лежит в /avatar.jpg и виден в сети.
+// протащить мышкой и вызвать по ней контекстное меню. Это «отпугнуть», а не скрыть:
+// исходник всё равно лежит в /avatar.jpg и виден во вкладке Network.
 
 const RAMP = " .:-=+*#%^@"; // плотность символа по яркости пикселя
 const GLITCH = "01#@%&*+=-:</>\\";
@@ -15,7 +16,6 @@ export default function GlyphAvatar({ src, alt, cols = 48, ms = 1750, onTap }) {
   const reduce = useReducedMotion();
   const canvasRef = React.useRef(null);
   const [showPhoto, setShowPhoto] = React.useState(false);
-  const [run, setRun] = React.useState(0);
 
   React.useEffect(() => {
     if (reduce) {
@@ -55,7 +55,7 @@ export default function GlyphAvatar({ src, alt, cols = 48, ms = 1750, onTap }) {
             y,
             lum,
             ch: RAMP[Math.round(lum * (RAMP.length - 1))],
-            at: 250 + Math.pow(Math.random(), 1.4) * (ms - 500), // случайный порядок
+            at: 250 + Math.random() * (ms - 500), // случайный порядок
           });
         }
       }
@@ -102,12 +102,8 @@ export default function GlyphAvatar({ src, alt, cols = 48, ms = 1750, onTap }) {
       cancelAnimationFrame(raf);
       clearTimeout(settle);
     };
-  }, [src, run, reduce, ms]);
+  }, [src, reduce, cols, ms]);
 
-  const tap = () => {
-    setRun((r) => r + 1); // пересобрать мозаику
-    onTap?.();
-  };
   const kill = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -116,11 +112,11 @@ export default function GlyphAvatar({ src, alt, cols = 48, ms = 1750, onTap }) {
   return (
     <div
       className="relative h-full w-full cursor-pointer"
-      onClick={tap}
+      onClick={() => onTap?.()}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          tap();
+          onTap?.();
         }
       }}
       onContextMenu={kill}
@@ -128,7 +124,7 @@ export default function GlyphAvatar({ src, alt, cols = 48, ms = 1750, onTap }) {
         // средняя кнопка — «открыть в новой вкладке»
         if (e.button === 1) kill(e);
       }}
-      title="клик — пересобрать и отправить сердечко"
+      title="клик — сердечко"
       role="button"
       tabIndex={0}
       aria-label={alt}
@@ -151,9 +147,6 @@ export default function GlyphAvatar({ src, alt, cols = 48, ms = 1750, onTap }) {
         className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover grayscale transition-opacity duration-[1200ms] ease-out"
         style={{ opacity: showPhoto ? 1 : 0 }}
       />
-      <span className="pointer-events-none absolute bottom-2 right-3 text-[9px] text-mute">
-        ASCII_RENDER.{String(run).padStart(2, "0")} ↺
-      </span>
     </div>
   );
 }
