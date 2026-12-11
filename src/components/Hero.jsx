@@ -104,6 +104,18 @@ export default function Hero() {
           </motion.ul>
         </div>
       </div>
+
+      {/* подсказка, что ниже ещё есть что смотреть */}
+      <motion.a
+        href="#domains"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 2.6, duration: 0.8 }}
+        className="group absolute inset-x-0 bottom-5 mx-auto w-fit text-[10px] uppercase tracking-widest text-mute transition-colors duration-300 hover:text-paper"
+      >
+        domain collection{" "}
+        <span className="inline-block animate-bounce align-middle">↓</span>
+      </motion.a>
     </section>
   );
 }

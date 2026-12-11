@@ -2,8 +2,9 @@ import React from "react";
 import Grain from "./components/Grain.jsx";
 import GridField from "./components/GridField.jsx";
 import Clock from "./components/Clock.jsx";
-import Hero from "./components/Hero.jsx";
+import Domains from "./components/Domains.jsx";
 import Footer from "./components/Footer.jsx";
+import Hero from "./components/Hero.jsx";
 
 // Глушим то, что позволяет вытащить аватар или текст со страницы.
 const BLOCKED_KEYS = ["c", "x", "s", "u", "p", "i", "j"];
@@ -48,6 +49,7 @@ export default function App() {
       <Clock />
       <main className="relative z-10">
         <Hero />
+        <Domains />
       </main>
       <Footer />
     </>
