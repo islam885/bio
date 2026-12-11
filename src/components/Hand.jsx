@@ -1,8 +1,9 @@
 import React from "react";
 import { useReducedMotion } from "framer-motion";
 
-// Тот самый 👋. Слот под него расширяется из нуля по ширине, поэтому текст мягко
-// разъезжается, когда кисть появляется, и возвращается на место, когда уходит.
+// 👋. Слот под ним фиксированного размера и НИЧЕГO не анимирует ширину: чтобы
+// эмодзи не сдвигал соседний текст вообще. Ничего не обрезаем — overflow не режем,
+// размер задан с запасом. По клику эмодзи просто проявляется/гаснет и машет кистью.
 
 export default function Hand({ on, className = "" }) {
   const reduce = useReducedMotion();
@@ -11,15 +12,19 @@ export default function Hand({ on, className = "" }) {
     <span
       aria-hidden
       className={
-        "inline-flex shrink-0 items-center overflow-hidden align-middle leading-none transition-[width,opacity,filter] duration-300 ease-out " +
-        (out
-          ? "pointer-events-none w-0 scale-[0.4] opacity-0 blur-[2px]"
-          : "w-[1.15em] scale-100 opacity-100 blur-0") +
+        // фиксированный бокс: ширина и высота постоянные, transition только на
+        // прозрачность/фокус — текст вокруг не двигается ни на пиксель
+        "pointer-events-none inline-grid shrink-0 place-items-center align-middle " +
+        (out ? "opacity-0 blur-[2px]" : "opacity-100 blur-0") +
+        " transition-[opacity,filter] duration-300 ease-out" +
         (className ? " " + className : "")
       }
-      style={{ height: "1.05em" }}
+      style={{ width: "1.2em", height: "1.2em" }}
     >
-      <span className="hand-wave inline-block" style={{ transformOrigin: "50% 88%" }}>
+      <span
+        className="hand-wave inline-block leading-none"
+        style={{ transformOrigin: "50% 88%" }}
+      >
         👋
       </span>
     </span>

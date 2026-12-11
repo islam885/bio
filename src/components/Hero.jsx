@@ -57,14 +57,14 @@ export default function Hero() {
               type="button"
               onClick={hi}
               aria-label={`${profile.greeting} — нажать`}
-              className="block w-full text-left outline-none transition-transform duration-150 active:scale-[0.99] focus-visible:ring-1 focus-visible:ring-paper"
+              className="block text-left outline-none focus-visible:ring-1 focus-visible:ring-paper"
             >
-              <Hand on={on} />
               <PixelText
                 text={profile.greeting}
                 className="inline"
                 delay={MOSAIC_MS / 1000}
               />
+              <Hand on={on} className="ms-1" />
               <span className="block text-mute">&gt;</span>
             </button>
           </h1>
