@@ -4,6 +4,7 @@ export const profile = {
   handle: "Islam",
   greeting: "Hi, from my bio",
   age: "17 y.o",
+  name: "Islam Ahmetov",
   avatar: "/avatar.jpg",
   avatarAlt: "avatar",
   links: [
@@ -11,5 +12,4 @@ export const profile = {
     { label: "INSTAGRAM", href: "https://www.instagram.com/murpvl" },
     { label: "TIKTOK", href: "https://www.tiktok.com/@psixless" },
   ],
-  copyright: "© 2026 Islam Ahmetov",
 };

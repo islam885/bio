@@ -1,6 +1,7 @@
 import React from "react";
 import Grain from "./components/Grain.jsx";
 import GridField from "./components/GridField.jsx";
+import Clock from "./components/Clock.jsx";
 import Hero from "./components/Hero.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -44,6 +45,7 @@ export default function App() {
     <>
       <GridField />
       <Grain />
+      <Clock />
       <main className="relative z-10">
         <Hero />
       </main>
