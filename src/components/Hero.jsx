@@ -1,5 +1,5 @@
 import { profile } from "../data.mjs";
-import { PixelText, TypeLine } from "./fx.jsx";
+import { PixelText } from "./fx.jsx";
 import GlyphAvatar from "./GlyphAvatar.jsx";
 import { motion } from "framer-motion";
 
@@ -10,17 +10,8 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="mx-auto flex min-h-svh max-w-6xl flex-col items-start justify-center px-4 pb-16 pt-24 sm:px-6"
+      className="mx-auto flex min-h-svh max-w-6xl flex-col items-start justify-center px-4 py-20 sm:px-6"
     >
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.2, duration: 0.6 }}
-        className="mb-8 text-xs uppercase text-mute"
-      >
-        <TypeLine text={`> ${profile.since} — USER.LOCAL — IDLE`} startDelay={300} />
-      </motion.p>
-
       <div className="flex w-full flex-col items-start gap-10 md:flex-row md:items-center md:gap-16">
         {/* Аватар: собирается символами по яркости, затем плавно проявляется фото */}
         <motion.div
@@ -75,15 +66,6 @@ export default function Hero() {
           </motion.ul>
         </div>
       </div>
-
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
-        className="mt-16 w-full border-t border-dashed border-line pt-4 text-[10px] uppercase tracking-widest text-mute"
-      >
-        // END_OF_PAGE
-      </motion.div>
     </section>
   );
 }
