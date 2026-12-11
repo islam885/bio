@@ -1,14 +1,17 @@
 import React from "react";
 import { useReducedMotion } from "framer-motion";
 
-// Символьный портрет: картинка собирается символами по яркости («по цветам»),
-// символы вспыхивают вразнобой, затем холст плавно перетекает в фото.
-// Клик по аватару — пересобрать заново.
+// Символьный портрет: картинка собирается символами по яркости, символы вспыхивают
+// вразнобой, затем холст плавно перетекает в фото. Клик — пересобрать заново.
+//
+// Защита от выкачки: canvas и img выключены из pointer-events, картинку нельзя
+// протащить мышкой и вызвать по ней контекстное меню. Это «не дать дураку», а не
+// настоящая защита: исходник всё равно лежит в /avatar.jpg и виден в сети.
 
 const RAMP = " .:-=+*#%^@"; // плотность символа по яркости пикселя
 const GLITCH = "01#@%&*+=-:</>\\";
 
-export default function GlyphAvatar({ src, alt, cols = 48 }) {
+export default function GlyphAvatar({ src, alt, cols = 48, ms = 1750, onTap }) {
   const reduce = useReducedMotion();
   const canvasRef = React.useRef(null);
   const [showPhoto, setShowPhoto] = React.useState(false);
@@ -52,7 +55,7 @@ export default function GlyphAvatar({ src, alt, cols = 48 }) {
             y,
             lum,
             ch: RAMP[Math.round(lum * (RAMP.length - 1))],
-            at: 250 + Math.pow(Math.random(), 1.4) * 1900, // случайный порядок
+            at: 250 + Math.pow(Math.random(), 1.4) * (ms - 500), // случайный порядок
           });
         }
       }
@@ -63,7 +66,7 @@ export default function GlyphAvatar({ src, alt, cols = 48 }) {
       const fs = Math.min(cw, chh) * 1.55;
       ctx.textBaseline = "top";
       ctx.font = `${fs}px "JetBrains Mono", ui-monospace, monospace`;
-      const END = 2400;
+      const END = ms;
       const t0 = performance.now();
 
       const draw = () => {
@@ -99,26 +102,53 @@ export default function GlyphAvatar({ src, alt, cols = 48 }) {
       cancelAnimationFrame(raf);
       clearTimeout(settle);
     };
-  }, [src, run, reduce]);
+  }, [src, run, reduce, ms]);
+
+  const tap = () => {
+    setRun((r) => r + 1); // пересобрать мозаику
+    onTap?.();
+  };
+  const kill = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  };
 
   return (
     <div
       className="relative h-full w-full cursor-pointer"
-      onClick={() => setRun((r) => r + 1)}
-      title="клик — пересобрать"
-      role="img"
+      onClick={tap}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          tap();
+        }
+      }}
+      onContextMenu={kill}
+      onMouseDown={(e) => {
+        // средняя кнопка — «открыть в новой вкладке»
+        if (e.button === 1) kill(e);
+      }}
+      title="клик — пересобрать и отправить сердечко"
+      role="button"
+      tabIndex={0}
       aria-label={alt}
     >
       <canvas
         ref={canvasRef}
         aria-hidden
-        className="absolute inset-0 h-full w-full transition-opacity duration-1000 ease-out"
+        draggable="false"
+        onDragStart={kill}
+        onContextMenu={kill}
+        className="pointer-events-none absolute inset-0 h-full w-full select-none transition-opacity duration-1000 ease-out"
         style={{ opacity: showPhoto ? 0 : 1 }}
       />
       <img
         src={src}
         alt={alt}
-        className="absolute inset-0 h-full w-full object-cover grayscale transition-opacity duration-[1200ms] ease-out"
+        draggable="false"
+        onDragStart={kill}
+        onContextMenu={kill}
+        className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover grayscale transition-opacity duration-[1200ms] ease-out"
         style={{ opacity: showPhoto ? 1 : 0 }}
       />
       <span className="pointer-events-none absolute bottom-2 right-3 text-[9px] text-mute">

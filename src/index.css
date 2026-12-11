@@ -11,10 +11,22 @@
   body {
     @apply bg-ink font-mono text-paper antialiased;
     text-rendering: optimizeLegibility;
+    /* страницу нельзя выделить/скопировать */
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  canvas,
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  button {
+    user-select: none;
+    -webkit-user-select: none;
   }
   ::selection {
-    background: #fff;
-    color: #000;
+    background: transparent;
+    color: inherit;
   }
   /* Технический скроллбар */
   ::-webkit-scrollbar {
@@ -40,6 +52,17 @@
     background-image: radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
     background-size: 18px 18px;
   }
+  /* фоновая «клетка» */
+  .grid-cell {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+    background-size: 30px 30px;
+    background-position: center center;
+  }
+  .grid-cell--bold {
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.6) 1px, transparent 1px);
+  }
   .hatch {
     background-image: repeating-linear-gradient(
       -45deg,
@@ -52,4 +75,41 @@
   .grain-layer {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   }
+}
+
+/* ——— рука машет ——— */
+@keyframes hand-wave {
+  0% {
+    transform: rotate(0deg);
+  }
+  18% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(16deg);
+  }
+  58% {
+    transform: rotate(-9deg);
+  }
+  76% {
+    transform: rotate(7deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+@keyframes hand-arc {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.hand-wave {
+  animation: hand-wave 700ms cubic-bezier(0.45, 0, 0.2, 1) 2;
+}
+.hand-arcs {
+  animation: hand-arc 700ms ease-in-out infinite;
 }

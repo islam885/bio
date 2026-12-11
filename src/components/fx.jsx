@@ -17,8 +17,9 @@ export function Reveal({ children, delay = 0, y = 28, className }) {
   );
 }
 
-// Растровое проявление заголовка: символы проявляются по пикселю, вразнобой.
-export function PixelText({ text, className = "", as = "span" }) {
+// Растровое проявление заголовка: символы проявляются СТРОГО по порядку,
+// слева направо, один за другим (не вразнобой).
+export function PixelText({ text, className = "", as = "span", step = 26, delay = 0 }) {
   const reduce = useReducedMotion();
   const Cmp = motion[as] ?? motion.span;
   const chars = [...text];
@@ -34,8 +35,8 @@ export function PixelText({ text, className = "", as = "span" }) {
           whileInView={{ opacity: 1, filter: "blur(0px)", scale: 1 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{
-            duration: 0.35,
-            delay: Math.random() * 0.45 + i * 0.018,
+            duration: 0.26,
+            delay: delay + i * (step / 1000),
             ease: "easeOut",
           }}
         >
@@ -49,7 +50,6 @@ export function PixelText({ text, className = "", as = "span" }) {
 // Эффект «расшифровки»: символы перебираются до нужного.
 export function Scramble({ text, className = "", startDelay = 0 }) {
   const reduce = useReducedMotion();
-  const ref = React.useRef(null);
   const [rendered, setRendered] = React.useState(reduce ? text : "");
 
   React.useEffect(() => {
@@ -82,42 +82,5 @@ export function Scramble({ text, className = "", startDelay = 0 }) {
     };
   }, [text, reduce, startDelay]);
 
-  return (
-    <span ref={ref} className={className}>
-      {rendered}
-    </span>
-  );
-}
-
-// Строка-« терминал» с печатающимся текстом и мигающим курсором.
-export function TypeLine({ text, className = "", speed = 28, startDelay = 0 }) {
-  const reduce = useReducedMotion();
-  const [n, setN] = React.useState(reduce ? text.length : 0);
-
-  React.useEffect(() => {
-    if (reduce) return;
-    let i = 0;
-    let interval;
-    const t = setTimeout(() => {
-      interval = setInterval(() => {
-        i += 1;
-        setN(i);
-        if (i >= text.length) clearInterval(interval);
-      }, speed);
-    }, startDelay);
-    return () => {
-      clearTimeout(t);
-      clearInterval(interval);
-    };
-  }, [text, speed, reduce, startDelay]);
-
-  return (
-    <span className={className}>
-      {text.slice(0, n)}
-      <span className="animate-blink" aria-hidden>
-        ▌
-      </span>
-      <span className="sr-only">{text}</span>
-    </span>
-  );
+  return <span className={className}>{rendered}</span>;
 }

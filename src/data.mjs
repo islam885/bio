@@ -2,9 +2,9 @@
 
 export const profile = {
   handle: "Islam",
-  greeting: ["Hi, from my bio", ""],
+  greeting: "Hi, from my bio",
   age: "17 y.o",
-  since: "EST. 2009",
+  avatar: "/avatar.jpg",
   avatarAlt: "avatar",
   links: [
     { label: "TELEGRAM", href: "https://t.me/flexpride" },
