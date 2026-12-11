@@ -7,9 +7,9 @@ export const profile = {
   since: "EST. 2009",
   avatarAlt: "avatar",
   links: [
-    { label: "TELEGRAM", href: "https://t.me/" },
-    { label: "INSTAGRAM", href: "https://instagram.com/" },
-    { label: "TIKTOK", href: "https://tiktok.com/" },
+    { label: "TELEGRAM", href: "https://t.me/flexpride" },
+    { label: "INSTAGRAM", href: "https://www.instagram.com/murpvl" },
+    { label: "TIKTOK", href: "https://www.tiktok.com/@psixless" },
   ],
   copyright: "© 2026 Islam Ahmetov",
 };
